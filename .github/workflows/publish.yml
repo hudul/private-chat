@@ -1,0 +1,60 @@
+name: Publish to ClawHub
+
+no:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (e.g., 1.0.0)'
+        required: true
+        default: '1.0.0'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install OpenClaw
+        run: |
+          npm install -g openclaw
+
+      - name: Publish to ClawHub
+        env:
+          CLAWWHB_TOKEN: ${ secrets.CLAWHUB_TOKEN }
+        run: |
+          # Login using token
+          echo "$CLAWHUB_TOKEN" | openclaw login --token-stdin
+          
+          # Publish skill
+          openclaw publish . \
+            --name "Private Chat" \
+            --slug private-chat \
+            --version '{{ github.event.inputs.version || github.ref_name }}' \
+            --tags "privacy,encryption,security,vault" \
+            --changelog "See CHANGELOG.md for details"
+
+      - name: Create Release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${ secrets.GITHUB_TOKEN }
+        with:
+          tag_onname: ${{ github.event.inputs.version || github.ref_name }}
+          release_name: Release ${{ github.event.inputs.version || github.ref_name }}
+          body: |
+            Published to ClawHub!
+            
+            Install with:
+            ```bash
+            clawhub install private-chat
+            ```
+          draft: false
+          prerelease: false
