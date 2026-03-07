@@ -182,7 +182,9 @@ skills/private-chat/
 
 ## 作者
 
-由社区贡献者开发，基于 OpenClaw 技能框架。
+由 **兵步一郎 (Ichiro)** 开发。
+
+为个人使用而创建，与 OpenClaw 社区分享。
 
 ## License
 

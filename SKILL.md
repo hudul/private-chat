@@ -182,7 +182,9 @@ Output: `ENC[v1:SALT:BASE64]`
 
 ## Author
 
-Developed by community contributors, based on OpenClaw skill framework.
+Developed by **兵步一郎 (Ichiro)**.
+
+Created for personal use and shared with the OpenClaw community.
 
 ## License
 
